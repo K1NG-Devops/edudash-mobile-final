@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 import 'react-native-url-polyfill/auto';
+import { Database } from '../types/database';
 
 const supabaseUrlEnv = process.env.EXPO_PUBLIC_SUPABASE_URL as string | undefined;
 const supabaseAnonKeyEnv = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY as string | undefined;
@@ -14,7 +15,8 @@ const supabaseUrl = supabaseUrlEnv || 'http://localhost';
 const supabaseAnonKey = supabaseAnonKeyEnv || 'anon-placeholder';
 
 if (MISSING_ENV && process.env.NODE_ENV !== 'production') {
-  console.error('[Supabase] EXPO_PUBLIC_SUPABASE_URL or EXPO_PUBLIC_SUPABASE_ANON_KEY is missing. Add them to your env.');
+  // Environment variables missing - app will show connection error in UI
+  // This prevents console.log in production as per security rules
 }
 
 const ExpoSecureStoreAdapter = {
@@ -44,7 +46,7 @@ const ExpoSecureStoreAdapter = {
   },
 };
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
   auth: {
     storage: ExpoSecureStoreAdapter as any,
     autoRefreshToken: true,

@@ -1,0 +1,90 @@
+# EduDash Pro Mobile - Security & Development Rules
+
+## 🔒 CRITICAL SECURITY RULES - NEVER VIOLATE THESE
+
+### Environment Variables & Secrets
+- **NEVER** commit environment variables, API keys, passwords, or secrets to git
+- **ALWAYS** use process.env for sensitive data
+- **NEVER** hardcode URLs, keys, or credentials in source code
+- **ALWAYS** use .env.local for local development (excluded from git)
+- **NEVER** include actual values in .env.example (use placeholders only)
+
+### Database Security
+- **NEVER** expose database credentials in code
+- **ALWAYS** use RLS (Row Level Security) policies
+- **NEVER** bypass authentication in production code
+- **ALWAYS** validate user permissions before database operations
+
+### Code Quality Rules
+- **NO** console.log statements in production code
+- **NO** debug statements unless immediately cleaned up
+- **ALWAYS** use TypeScript strict mode
+- **ALWAYS** handle errors gracefully
+- **NO** any types unless absolutely necessary
+
+## 📁 File Structure Rules
+
+### Git Rules
+- .env* files (except .env.example) must be in .gitignore
+- node_modules/ always ignored
+- Build artifacts always ignored
+- IDE-specific files ignored
+- Sensitive config files ignored
+
+### Code Organization
+- Use absolute imports with path mapping
+- Group related components in directories
+- Keep business logic separate from UI components
+- Use proper TypeScript interfaces
+
+## 🗄️ Database Rules
+
+### Schema Management
+- All schema changes through migrations
+- Never modify production database directly
+- Always backup before major changes
+- Use proper foreign key relationships
+
+### RLS Policies
+- Every table must have RLS enabled
+- Policies must enforce tenant isolation
+- Users can only access their organization's data
+- Admin privileges properly scoped
+
+## 📱 Mobile Development Rules
+
+### React Native Best Practices
+- Use Expo Router for navigation
+- Implement proper error boundaries
+- Handle network connectivity issues
+- Use secure storage for sensitive data
+
+### Performance
+- Optimize images and assets
+- Implement proper loading states
+- Use React.memo for expensive components
+- Avoid unnecessary re-renders
+
+## 🚀 Deployment Rules
+
+### Environment Management
+- Separate configs for dev/staging/production
+- Never mix environment variables
+- Proper secret rotation procedures
+- Secure build processes
+
+### Testing
+- Test authentication flows
+- Test RLS policies
+- Validate environment configurations
+- Test offline functionality
+
+## ⚠️ IMMEDIATE ACTION REQUIRED
+
+If any secrets are committed:
+1. Immediately rotate all exposed credentials
+2. Remove from git history
+3. Update all environments
+4. Review access logs
+
+Remember: Security first, always!
